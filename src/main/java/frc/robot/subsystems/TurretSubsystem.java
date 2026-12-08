@@ -46,10 +46,13 @@ public class TurretSubsystem extends SubsystemBase {
       speed = 0;
     }
     double position = m_turretMotor.getSelectedSensorPosition();
-    if(turret_left_limit_in_counts != -1 && turret_right_limit_in_counts != -1) { // check if the limits are set
+    if(turret_left_limit_in_counts != -1.0) { // check if the limits are set
       if (position < turret_left_limit_in_counts && direction == TurretDirState.Left) {
         speed = 0; // stop the motor if it is at the left limit
-      } else if (position > turret_right_limit_in_counts && direction == TurretDirState.Right) {
+      } 
+    }
+    if(turret_right_limit_in_counts != -1.0){
+      if (position > turret_right_limit_in_counts && direction == TurretDirState.Right) {
         speed = 0; // stop the motor if it is at the right limit
       }
     }

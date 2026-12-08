@@ -35,9 +35,9 @@ public class TurretCommand extends Command {
   @Override
   public void execute() {
     if (direction == TurretDirState.Left) {
-      m_subsystem.Turn(0, TurretDirState.Stop);
+      m_subsystem.Turn(speed, direction);
     } else if (direction == TurretDirState.Right) {
-      m_subsystem.Turn(0, TurretDirState.Stop);
+      m_subsystem.Turn(speed, direction);
     } else {
       m_subsystem.Turn(speed, direction);
     }
@@ -45,7 +45,7 @@ public class TurretCommand extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    m_subsystem.Turn(0, direction);
+    m_subsystem.Turn(0, TurretDirState.Stop);
   }
 
   // Returns true when the command should end.
